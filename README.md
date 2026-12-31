@@ -9,7 +9,7 @@
 
 - 启动时立即在后台拉取；成功后每 300 秒刷新一次；失败每 60 秒重试一次，并静默继续使用上次成功缓存（`%APPDATA%\esp-workbench\announcements_cache.json`）。
 - 优先请求 Gitee；Gitee 不可用或解析失败时自动切换 GitHub。
-- 有生效公告时弹出覆盖整个工作台、压暗背景的“卡密式”弹窗；多条同时生效时 `pinned: true` 优先，其次按 `published` 从新到旧排序。
+- 有生效公告时弹出覆盖整个工作台、压暗背景的“卡密式”弹窗；多条同时生效时 `pinned: true` 优先，其余保持 JSON 中的顺序。
 - `dismissible: false`（强制公告）：不显示右上角关闭 ×，`close` 按钮被忽略，按 Esc 和点击遮罩均无法关闭。撤下方式：删除该公告、设 `enabled: false`，或设置 `end_at` 让其过期。
 - `dismissible: true`（可关闭公告）：可点 ×、按 Esc 或“我知道了”关闭；客户端按 `id` 记住关闭状态，后续不再弹出。发布新公告请使用新的 `id`。
 - 按钮 `action` 只支持 `open_url` 与 `close`；`open_url` 仅允许 `https://` 链接。
@@ -27,7 +27,7 @@
       "title": "重要公告：请更新 ESP 工作台",
       "body": "本次更新包含远程公告与稳定性改进。\n\n### 更新内容\n- 支持 Gitee 主通道与 GitHub 备用通道\n- 修复窗口异常最小化后启动过小的问题\n\n> 请先保存手头工作再更新。",
       "level": "important",
-      "published": "2026-12-31T21:20:00+08:00",
+      "published": true,
       "dismissible": false,
       "pinned": true,
       "start_at": "2026-12-31T21:20:00+08:00",
@@ -53,7 +53,7 @@
 | `title` | 弹窗标题 |
 | `body` | 正文，支持空行分段、`###` 标题、`-` 无序列表、`1.` 有序列表、`> ` 引用、`**粗体**`、`` `代码` `` |
 | `level` | `info`（蓝）/ `warning`（橙）/ `important`（红） |
-| `published` | 发布时间，用于排序（可选） |
+| `published` | 是否发布；`true` 才生效，默认 `false` |
 | `dismissible` | 是否允许用户关闭；默认 `true`，设为 `false` 即为强制公告 |
 | `pinned` | 是否置顶（可选） |
 | `start_at` / `end_at` | 生效起止时间（可选，包含边界） |
