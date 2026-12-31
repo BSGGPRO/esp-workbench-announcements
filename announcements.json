@@ -1,29 +1,6 @@
 {
   "schema": 1,
   "enabled": true,
-  "updated_at": "2026-12-31T22:30:00+08:00",
-  "announcements": [
-    {
-      "id": "welcome-20261231",
-      "title": "欢迎使用本软件",
-      "body": "欢迎使用 ESP 工作台！\n\n- 连接 ESP 设备后即可查看设备信息、分区、应用和文件系统\n- 固件与数据默认仅保存在本机\n\n点击「我知道了」开始使用。",
-      "level": "info",
-      "published": true,
-      "dismissible": true,
-      "repeat_on_launch": true,
-      "pinned": false,
-      "start_at": null,
-      "end_at": null,
-      "min_version": "2.2.0",
-      "max_version": null,
-      "buttons": [
-        {
-          "label": "我知道了",
-          "action": "close",
-          "url": null,
-          "style": "primary"
-        }
-      ]
-    }
-  ]
+  "updated_at": "2026-12-31T22:15:21+08:00",
+  "announcements": []
 }
