@@ -1,38 +1,20 @@
-# ESP 工作台 · 远程公告数据源（请勿删除）
+# ESP 工作台远程公告数据源（请勿删除）
 
-> ⚠️ **重要：请不要删除或改名本仓库，也不要删除 `announcements.json`。**
-> 这是 ESP 工作台客户端的远程公告数据源。软件会通过 Gitee 主通道 / GitHub 备用通道读取本仓库里的 `announcements.json`，向用户下发公告。
+本仓库是“ESP 工作台”桌面端（v2.1.0 及以上）的远程公告数据源。客户端读取根目录的 `announcements.json`，有生效公告时以覆盖全界面的弹窗显示。**请勿删除本仓库，也不要修改文件名。**
 
-## 仓库用途
+- Gitee 主通道：`https://gitee.com/beausoleil/esp-workbench-announcements/raw/master/announcements.json`
+- GitHub 备用通道：`https://raw.githubusercontent.com/BSGGPRO/esp-workbench-announcements/main/announcements.json`
 
-- `announcements.json`：公告数据文件，ESP 工作台启动时后台拉取并在公告页显示。
-- 双通道同源：Gitee 和 GitHub 两个仓库保存同一份公告 JSON，Gitee 优先，失败时自动切 GitHub。
-- 公开仓库：所有人可读，只有仓库所有者可修改。
-- 请不要删除 / 改名仓库、不要修改默认分支、不要删除 `announcements.json`。
+## 客户端行为
 
-## 修改公告
+- 启动时立即在后台拉取；成功后每 300 秒刷新一次；失败每 60 秒重试一次，并静默继续使用上次成功缓存（`%APPDATA%\esp-workbench\announcements_cache.json`）。
+- 优先请求 Gitee；Gitee 不可用或解析失败时自动切换 GitHub。
+- 有生效公告时弹出覆盖整个工作台、压暗背景的“卡密式”弹窗；多条同时生效时 `pinned: true` 优先，其次按 `published` 从新到旧排序。
+- `dismissible: false`（强制公告）：不显示右上角关闭 ×，`close` 按钮被忽略，按 Esc 和点击遮罩均无法关闭。撤下方式：删除该公告、设 `enabled: false`，或设置 `end_at` 让其过期。
+- `dismissible: true`（可关闭公告）：可点 ×、按 Esc 或“我知道了”关闭；客户端按 `id` 记住关闭状态，后续不再弹出。发布新公告请使用新的 `id`。
+- 按钮 `action` 只支持 `open_url` 与 `close`；`open_url` 仅允许 `https://` 链接。
 
-1. 编辑 `announcements.json` 并保存（UTF-8、合法 JSON）。
-2. 把同一份内容同步到 Gitee 与 GitHub 两个仓库。
-3. 客户端启动时自动拉取，也可在软件公告页手动刷新。
-
-## 字段说明
-
-- `schema`：数据格式版本，目前固定为 `1`。
-- `enabled`：公告总开关；`false` 时客户端不显示公告。
-- `updated_at`：最近更新时间（ISO 8601）。
-- `announcements`：公告数组，可为空 `[]`。
-- `id`：公告唯一 ID（用于记住关闭状态）。
-- `title` / `body`：标题与正文（纯文本或简单 Markdown）。
-- `level`：`info` / `warning` / `important`。
-- `published`：是否发布。
-- `dismissible`：用户是否可关闭。
-- `pinned`：是否置顶。
-- `start_at` / `end_at`：生效时间范围，可为 `null`。
-- `min_version` / `max_version`：适用软件版本范围，可为 `null`。
-- `buttons`：按钮数组，元素包含 `label`、`action`（`open_url` 或 `close`）、`url`、`style`。
-
-## 公告格式示例
+## announcements.json 格式（schema 1）
 
 ```json
 {
@@ -41,25 +23,41 @@
   "updated_at": "2026-12-31T21:20:00+08:00",
   "announcements": [
     {
-      "id": "20261231-01",
-      "title": "ESP 工作台公告",
-      "body": "公告通道已建立。",
-      "level": "info",
-      "published": true,
-      "dismissible": true,
-      "pinned": false,
-      "start_at": null,
-      "end_at": null,
-      "min_version": null,
+      "id": "20261231-update-210",
+      "title": "重要公告：请更新 ESP 工作台",
+      "body": "本次更新包含远程公告与稳定性改进。\n\n### 更新内容\n- 支持 Gitee 主通道与 GitHub 备用通道\n- 修复窗口异常最小化后启动过小的问题\n\n> 请先保存手头工作再更新。",
+      "level": "important",
+      "published": "2026-12-31T21:20:00+08:00",
+      "dismissible": false,
+      "pinned": true,
+      "start_at": "2026-12-31T21:20:00+08:00",
+      "end_at": "2027-01-15T23:59:59+08:00",
+      "min_version": "2.1.0",
       "max_version": null,
       "buttons": [
-        { "label": "查看详情", "action": "open_url", "url": "https://gitee.com/beausoleil/esp-workbench-announcements", "style": "primary" }
+        { "label": "查看详情", "action": "open_url", "url": "https://github.com/BSGGPRO/esp-workbench-announcements", "style": "primary" }
       ]
     }
   ]
 }
 ```
 
----
+字段说明：
 
-闲鱼小店：Beausoleil
+| 字段 | 说明 |
+| --- | --- |
+| `schema` | 固定为 `1` |
+| `enabled` | `false` 时客户端忽略全部公告 |
+| `updated_at` | 最后修改时间（可选，ISO 8601） |
+| `id` | 公告唯一标识；关闭记录按它保存，不要重复使用 |
+| `title` | 弹窗标题 |
+| `body` | 正文，支持空行分段、`###` 标题、`-` 无序列表、`1.` 有序列表、`> ` 引用、`**粗体**`、`` `代码` `` |
+| `level` | `info`（蓝）/ `warning`（橙）/ `important`（红） |
+| `published` | 发布时间，用于排序（可选） |
+| `dismissible` | 是否允许用户关闭；默认 `true`，设为 `false` 即为强制公告 |
+| `pinned` | 是否置顶（可选） |
+| `start_at` / `end_at` | 生效起止时间（可选，包含边界） |
+| `min_version` / `max_version` | 仅在指定客户端版本范围生效（可选，包含边界） |
+| `buttons` | 按钮列表：`label`、`action`（`open_url` 或 `close`）、`url`（仅 `open_url`）、`style`（`primary` / `danger` / 默认） |
+
+当前状态：`announcements` 为空，客户端启动不会弹窗。
