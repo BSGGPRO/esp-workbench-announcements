@@ -1,6 +1,28 @@
 {
   "schema": 1,
   "enabled": true,
-  "updated_at": "2026-12-31T21:20:00+08:00",
-  "announcements": []
+  "updated_at": "2026-12-31T22:20:00+08:00",
+  "announcements": [
+    {
+      "id": "test-reopen-20261231-01",
+      "title": "ESP 工作台远程公告测试",
+      "body": "这是一条已发布到公告仓库的**可关闭远程公告**。\n\n- 不点关闭直接退出应用，重新打开后仍会弹出\n- 点击右上角 × 或「我知道了」后，本机不再弹出\n- Gitee 主通道与 GitHub 备用通道已同步\n\n> 测试完成后可在公告仓库删除该公告，或等待 2027-01-07 自动过期。",
+      "level": "info",
+      "published": true,
+      "dismissible": true,
+      "pinned": false,
+      "start_at": null,
+      "end_at": "2027-01-07T23:59:59+08:00",
+      "min_version": "2.1.0",
+      "max_version": null,
+      "buttons": [
+        {
+          "label": "我知道了",
+          "action": "close",
+          "url": null,
+          "style": "primary"
+        }
+      ]
+    }
+  ]
 }
