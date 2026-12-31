@@ -94,4 +94,4 @@
 | `min_version` / `max_version` | 仅在指定客户端版本范围生效（可选，包含边界） |
 | `buttons` | 按钮列表：`label`、`action`（`open_url` 或 `close`）、`url`（仅 `open_url`）、`style`（`primary` / `danger` / 默认） |
 
-当前状态：`announcements` 中有一条开启 `repeat_on_launch` 的欢迎公告 `welcome-20261231`。
+当前状态：`announcements` 为空，没有生效公告；客户端不内置任何欢迎文案，所有公告均由本仓库控制。
