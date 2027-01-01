@@ -2,6 +2,31 @@
   "schema": 1,
   "enabled": true,
   "update_check_enabled": true,
-  "updated_at": "2027-01-01T19:05:00+08:00",
-  "announcements": []
+  "updated_at": "2027-01-01T19:15:00+08:00",
+  "announcements": [
+    {
+      "id": "fullscreen-trial-20270101",
+      "title": "ESP 工作台全屏公告",
+      "body": "这是 ESP 工作台全屏公告的测试内容。\n\n### 公告说明\n- 公告会铺满窗口，没有关闭按钮\n- 按 Esc 或点背景都关不掉\n- 管理员在云端撤下公告后，界面自动恢复\n\n> 这只是公告，不是卡密，也不用付费或输入任何东西。",
+      "level": "important",
+      "published": true,
+      "dismissible": false,
+      "fullscreen": true,
+      "repeat_on_launch": true,
+      "pinned": true,
+      "buttons": [
+        {
+          "label": "打开公告仓库",
+          "action": "open_url",
+          "url": "https://gitee.com/beausoleil/esp-workbench-announcements",
+          "style": "primary"
+        },
+        {
+          "label": "我知道了",
+          "action": "close",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
 }
