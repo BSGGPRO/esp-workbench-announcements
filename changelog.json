@@ -1,10 +1,16 @@
 {
   "schema": 1,
   "enabled": true,
-  "updated_at": "2027-01-01T12:00:00+08:00",
-  "latest": "2.2.15",
+  "updated_at": "2027-01-01T18:45:00+08:00",
+  "latest": "2.2.16",
   "download_url": null,
   "entries": [
+    {
+      "version": "2.2.16",
+      "date": "2027-01-01",
+      "title": "全屏公告和更新检测开关",
+      "summary": "公告可以铺满整个窗口来显示了。设成 fullscreen 后全屏显示，没有关闭按钮，Esc 和点背景都关不掉，按钮里的关闭也会被忽略，样子跟卡密弹窗差不多，但不用卡密也不收费。公告 JSON 里多了 update_check_enabled 开关，关掉后「检查更新」会变灰不再联网；公告总开关重新打开了。"
+    },
     {
       "version": "2.2.15",
       "date": "2027-01-01",
