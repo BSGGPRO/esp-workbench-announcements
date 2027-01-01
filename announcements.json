@@ -2,31 +2,19 @@
   "schema": 1,
   "enabled": true,
   "update_check_enabled": true,
-  "updated_at": "2027-01-01T19:15:00+08:00",
+  "updated_at": "2027-01-01T13:15:35+08:00",
   "announcements": [
     {
-      "id": "fullscreen-trial-20270101",
-      "title": "ESP 工作台全屏公告",
-      "body": "这是 ESP 工作台全屏公告的测试内容。\n\n### 公告说明\n- 公告会铺满窗口，没有关闭按钮\n- 按 Esc 或点背景都关不掉\n- 管理员在云端撤下公告后，界面自动恢复\n\n> 这只是公告，不是卡密，也不用付费或输入任何东西。",
+      "id": "flash-backup-guide-20270101",
+      "title": "刷机前请先备份",
+      "body": "刷机有风险，动手前请先做一份完整备份。备份只会读取设备，不会改动里面的内容。\n\n### 一、备份整片 Flash\n1. 用 USB 线连接设备，打开「烧录与调试 → 闪存工具」。\n2. 找到「读取 Flash 备份」。\n3. 「起始地址」填 0x0，「读取大小」填设备整片容量：\n- 4 MB：0x400000\n- 8 MB：0x800000\n- 16 MB：0x1000000\n容量可以在「设备信息」页查看。\n4. 点「读取并保存为 .bin」，选个位置保存。等待读取完成，中途不要拔线。\n\n### 二、刷机时\n确认固件和芯片型号、Flash 容量匹配，写入地址按固件说明填写。写入过程中不要断电、不要拔 USB 线、不要关闭软件。\n\n### 三、需要还原时\n1. 打开「烧录与调试 → 闪存工具 → 写入文件到 Flash」。\n2. 选择刚才保存的整片 .bin 备份。\n3. 「目标地址」填 0x0，确认后等待写入完成。\n\n### 注意\n「工程快照」只备份分区表里的分区，不包含引导程序和分区表本身。防止刷坏设备，请保存上面的整片 Flash 备份。设备无法启动时，重新连接 USB 进入下载模式，再用整片备份还原。",
       "level": "important",
       "published": true,
       "dismissible": false,
       "fullscreen": true,
       "repeat_on_launch": true,
       "pinned": true,
-      "buttons": [
-        {
-          "label": "打开公告仓库",
-          "action": "open_url",
-          "url": "https://gitee.com/beausoleil/esp-workbench-announcements",
-          "style": "primary"
-        },
-        {
-          "label": "我知道了",
-          "action": "close",
-          "style": "primary"
-        }
-      ]
+      "buttons": []
     }
   ]
 }
