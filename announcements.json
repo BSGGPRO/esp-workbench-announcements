@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "enabled": true,
-  "updated_at": "2026-12-31T22:15:21+08:00",
+  "update_check_enabled": true,
+  "updated_at": "2027-01-01T19:05:00+08:00",
   "announcements": []
 }
