@@ -2,7 +2,7 @@
   "schema": 1,
   "enabled": true,
   "update_check_enabled": true,
-  "updated_at": "2027-01-01T13:17:29+08:00",
+  "updated_at": "2027-01-01T13:19:21+08:00",
   "announcements": [
     {
       "id": "flash-backup-guide-20270101",
@@ -12,7 +12,7 @@
       "published": true,
       "dismissible": true,
       "fullscreen": false,
-      "repeat_on_launch": false,
+      "repeat_on_launch": true,
       "pinned": true,
       "buttons": [
         {
